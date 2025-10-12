@@ -1,5 +1,8 @@
-import 'package:batch4_flutter_classes/examples_widget.dart';
+import 'package:batch4_flutter_classes/pageview_example.dart';
 import 'package:flutter/material.dart';
+
+import 'list_grid_example.dart';
+import 'list_scroll_widgets.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,11 +15,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
       ),
-      home: const ExamplesWidget(),
+      home: const PageViewExample(),
     );
   }
 }
