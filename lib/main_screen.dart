@@ -3,6 +3,9 @@ import 'screens/responsive_example_screen.dart';
 import 'screens/responsive_vs_adaptive_screen.dart';
 import 'screens/figma_to_flutter_example.dart';
 import 'screens/practical_implementation_screen.dart';
+import 'screens/theming_example_screen.dart';
+import 'screens/template_development_screen.dart';
+import 'screens/template_selling_screen.dart';
 
 /// Main screen with navigation to all examples
 class MainScreen extends StatelessWidget {
@@ -56,6 +59,27 @@ class _ExampleList extends StatelessWidget {
         icon: Icons.shopping_cart,
         color: Colors.teal,
         screen: const PracticalImplementationScreen(),
+      ),
+      _ExampleItem(
+        title: 'Basic Theming',
+        description: 'Learn theme configuration, colors, and typography',
+        icon: Icons.palette,
+        color: Colors.purple,
+        screen: const ThemingExampleScreen(),
+      ),
+      _ExampleItem(
+        title: 'Template Development',
+        description: 'Create reusable UI templates and component libraries',
+        icon: Icons.design_services,
+        color: Colors.indigo,
+        screen: const TemplateDevelopmentScreen(),
+      ),
+      _ExampleItem(
+        title: 'Selling Templates',
+        description: 'Monetize your templates on marketplaces',
+        icon: Icons.attach_money,
+        color: Colors.green,
+        screen: const TemplateSellingScreen(),
       ),
     ];
 
