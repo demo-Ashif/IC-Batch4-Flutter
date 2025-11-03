@@ -1,5 +1,5 @@
+import 'package:batch4_flutter_classes/home_screen.dart';
 import 'package:flutter/material.dart';
-import 'main_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
         useMaterial3: true,
       ),
-      home: const MainScreen(),
+      home: const HomeScreen(),
     );
   }
 }
