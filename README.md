@@ -1,93 +1,47 @@
-# Flutter Stateful Apps - Learning Project
+## BLoC Form Demo
 
-This project demonstrates three simple Flutter apps that use `setState()` for state management. Perfect for beginners learning Flutter state management concepts.
+This app demonstrates a minimalist form powered by `flutter_bloc`, using a `Cubit` to control text input, validation, and asynchronous submission.
 
-## Apps Included
+### Project Structure
 
-1. **📝 To-Do App** - Add, remove, and mark tasks as complete
-2. **🔢 Counter App** - Increment and decrement a number
-3. **🧮 Calculator App** - Perform basic mathematical operations
+- `lib/form_cubit.dart`: Defines `FormCubit` and `FormViewState`, encapsulating form fields and submission lifecycle.
+- `lib/home_screen.dart`: Builds the UI, listens to Cubit state changes, and reacts with inline validation and toast feedback.
+- `lib/main.dart`: Bootstraps the app with a top-level `BlocProvider` so the Cubit is accessible throughout the widget tree.
 
-## Understanding setState()
+### Cubit Walkthrough
 
-`setState()` is the simplest way to update the UI in Flutter when data changes. Here's how it works:
+1. **State modeling**  
+   `FormViewState` contains the minimal data needed for the form (`name`, `email`, `status`, `errorMessage`). A `copyWith` constructor allows immutable updates.
 
-### What is setState()?
+2. **Inputs and validation**  
+   `nameChanged` and `emailChanged` update the state on every keystroke and reset any previous errors. A derived `isValid` getter ensures both fields are non-empty.
 
-`setState()` is a method that tells Flutter "something in my widget's state has changed, please rebuild the UI to reflect these changes."
+3. **Submission flow**  
+   `submitForm()` performs synchronous validation, emits a `submitting` status, waits for a simulated async call (`Future.delayed`), then emits `success` or `failure`. The `resetStatus()` helper returns the Cubit to the neutral `initial` state after feedback is shown.
 
-### How setState() Works
+4. **UI integration**  
+   `BlocBuilder` rebuilds the form fields whenever the Cubit state changes, while `BlocListener` watches for status transitions to show snackbars and clear controllers. This separation keeps UI code declarative and free from manual `setState()` calls.
 
-```dart
-setState(() {
-  // Code that changes your variables goes here
-  myVariable = newValue;
-});
-```
+### Why Use Cubit?
 
-### Code Before vs Inside setState()
+- **Simplicity**: Cubit suits straightforward flows where a single stream of states originates from method calls—like forms, toggles, and lightweight feature modules.
+- **Minimal boilerplate**: With only a state class and Cubit methods, it stays readable and easy to test.
+- **Fine-grained control**: Each function emits exactly one state transition, making intent explicit.
 
-**Code BEFORE setState():**
-- This code runs first
-- Usually includes validation, calculations, or data preparation
-- Does NOT trigger UI updates
+### When to Choose Bloc Over Cubit
 
-**Code INSIDE setState():**
-- This code changes the actual state variables
-- Flutter automatically rebuilds the UI after this
-- Only put the code that changes your data here
+| Prefer Cubit | Prefer Bloc |
+| --- | --- |
+| Single user action maps directly to one state change | One action can yield multiple state transitions |
+| Only synchronous or UI-driven triggers | Events can come from timers, streams, sockets, or platform channels |
+| Local component responsibility | Cross-feature orchestration or complex workflows |
 
-### Example from Counter App:
+#### Best Use Cases for Bloc Events
 
-```dart
-void _increment() {
-  // Code before setState() - validation, logging, etc.
-  print('User pressed increment button');
-  
-  setState(() {
-    // Code inside setState() - changes the actual data
-    _count++;
-  });
-  
-  // Code after setState() - UI has been updated
-  print('Count is now: $_count');
-}
-```
+- **Debounced search**: A `SearchRequested` event debounces user input before emitting results.
+- **Pagination or infinite scroll**: `PageRequested` events can fetch and merge data incrementally.
+- **Reactive data sources**: Events triggered by background services (push notifications, WebSockets, BLE scans) map to state updates independent of UI input.
+- **Undo/redo flows**: Events allow explicit `ActionCommitted` and `ActionReverted` handling with history management.
 
-### Key Points:
+In short, reach for Cubit when the UI drives state in a direct, controllable manner. Choose Bloc when you need a richer event/state graph that coordinates multiple asynchronous inputs or enforces complex business rules.
 
-1. **Only put data changes inside setState()** - UI logic, validation, and other operations can go outside
-2. **setState() triggers a rebuild** - Flutter automatically calls the `build()` method again
-3. **Keep setState() calls minimal** - Don't put unnecessary code inside setState()
-4. **setState() is synchronous** - The UI updates immediately after setState() completes
-
-### When to Use setState():
-
-- ✅ Simple state management
-- ✅ Learning Flutter basics
-- ✅ Small to medium apps
-- ✅ When you need immediate UI updates
-
-### When NOT to Use setState():
-
-- ❌ Complex state management (use Provider, Bloc, etc.)
-- ❌ Large applications
-- ❌ When you need advanced state management features
-
-## Getting Started
-
-1. Clone this repository
-2. Run `flutter pub get`
-3. Run `flutter run`
-4. Navigate through the apps to learn setState() concepts
-
-## Project Structure
-
-```
-lib/
-├── main.dart              # App entry point
-├── home_screen.dart       # Navigation screen
-├── todo_app.dart          # To-Do app with setState()
-├── counter_app.dart       # Counter app with setState()
-└── calculator_app.dart    # Calculator app with setState()
-```
