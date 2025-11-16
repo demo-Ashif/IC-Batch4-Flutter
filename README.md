@@ -1,47 +1,100 @@
-## BLoC Form Demo
+# Countries of the World - Flutter App
 
-This app demonstrates a minimalist form powered by `flutter_bloc`, using a `Cubit` to control text input, validation, and asynchronous submission.
+A beautiful and responsive Flutter application that displays a comprehensive list of countries with search functionality, pull-to-refresh, and modern UI design.
 
-### Project Structure
+## Features
 
-- `lib/form_cubit.dart`: Defines `FormCubit` and `FormViewState`, encapsulating form fields and submission lifecycle.
-- `lib/home_screen.dart`: Builds the UI, listens to Cubit state changes, and reacts with inline validation and toast feedback.
-- `lib/main.dart`: Bootstraps the app with a top-level `BlocProvider` so the Cubit is accessible throughout the widget tree.
+✅ **Country List Page** - Displays all countries with beautiful cards  
+✅ **Searchable Countries** - Search by country name, capital, or description  
+✅ **Pull to Refresh** - Swipe down to refresh the country list  
+✅ **Responsive UI** - Works seamlessly on different screen sizes  
+✅ **State Management** - Uses Flutter BLoC pattern with Equatable  
+✅ **API Integration** - Fetches data from external API  
+✅ **Clean Architecture** - Well-organized, maintainable code structure  
+✅ **Error Handling** - Proper loading, success, and error states  
+✅ **Modern Design** - Material Design 3 with beautiful animations
 
-### Cubit Walkthrough
+## API
 
-1. **State modeling**  
-   `FormViewState` contains the minimal data needed for the form (`name`, `email`, `status`, `errorMessage`). A `copyWith` constructor allows immutable updates.
+The app fetches country data from: [https://countrylist.teamrabbil.com/api/country-list](https://countrylist.teamrabbil.com/api/country-list)
 
-2. **Inputs and validation**  
-   `nameChanged` and `emailChanged` update the state on every keystroke and reset any previous errors. A derived `isValid` getter ensures both fields are non-empty.
+Each country includes:
+- Country name
+- Capital city
+- Short description
+- Flag image URL
 
-3. **Submission flow**  
-   `submitForm()` performs synchronous validation, emits a `submitting` status, waits for a simulated async call (`Future.delayed`), then emits `success` or `failure`. The `resetStatus()` helper returns the Cubit to the neutral `initial` state after feedback is shown.
+## Project Structure
 
-4. **UI integration**  
-   `BlocBuilder` rebuilds the form fields whenever the Cubit state changes, while `BlocListener` watches for status transitions to show snackbars and clear controllers. This separation keeps UI code declarative and free from manual `setState()` calls.
+```
+lib/
+├── models/
+│   └── country.dart              # Country data model with Equatable
+├── repositories/
+│   └── country_repository.dart   # API data layer
+├── blocs/
+│   ├── country_bloc.dart         # Business logic controller
+│   ├── country_event.dart        # BLoC events
+│   └── country_state.dart        # BLoC states
+├── screens/
+│   └── country_list_screen.dart  # Main screen with BLoC provider
+├── widgets/
+│   ├── searchable_country_list.dart  # Searchable list widget
+│   └── country_list_item.dart        # Individual country card
+└── main.dart                     # App entry point
+```
 
-### Why Use Cubit?
+## Dependencies
 
-- **Simplicity**: Cubit suits straightforward flows where a single stream of states originates from method calls—like forms, toggles, and lightweight feature modules.
-- **Minimal boilerplate**: With only a state class and Cubit methods, it stays readable and easy to test.
-- **Fine-grained control**: Each function emits exactly one state transition, making intent explicit.
+- **flutter_bloc**: ^8.1.6 - State management
+- **equatable**: ^2.0.5 - Value equality
+- **http**: ^1.1.0 - API integration
 
-### When to Choose Bloc Over Cubit
+## Getting Started
 
-| Prefer Cubit | Prefer Bloc |
-| --- | --- |
-| Single user action maps directly to one state change | One action can yield multiple state transitions |
-| Only synchronous or UI-driven triggers | Events can come from timers, streams, sockets, or platform channels |
-| Local component responsibility | Cross-feature orchestration or complex workflows |
+1. Clone the repository
+2. Run `flutter pub get` to install dependencies
+3. Run `flutter run` to start the app
 
-#### Best Use Cases for Bloc Events
+## State Management
 
-- **Debounced search**: A `SearchRequested` event debounces user input before emitting results.
-- **Pagination or infinite scroll**: `PageRequested` events can fetch and merge data incrementally.
-- **Reactive data sources**: Events triggered by background services (push notifications, WebSockets, BLE scans) map to state updates independent of UI input.
-- **Undo/redo flows**: Events allow explicit `ActionCommitted` and `ActionReverted` handling with history management.
+The app uses the BLoC (Business Logic Component) pattern:
 
-In short, reach for Cubit when the UI drives state in a direct, controllable manner. Choose Bloc when you need a richer event/state graph that coordinates multiple asynchronous inputs or enforces complex business rules.
+- **Events**: `FetchCountries`, `RefreshCountries`
+- **States**: `CountryInitial`, `CountryLoading`, `CountrySuccess`, `CountryError`
+- **Repository Pattern**: Clean separation of data layer
 
+## UI Features
+
+- **Search Bar**: Real-time filtering of countries
+- **Country Cards**: Beautiful cards with flag, name, capital, and description
+- **Pull to Refresh**: Swipe down gesture to refresh data
+- **Error Handling**: User-friendly error messages with retry options
+- **Loading States**: Smooth loading indicators
+- **Responsive Design**: Adapts to different screen sizes
+
+## Architecture Benefits
+
+- **Maintainable**: Clear separation of concerns
+- **Testable**: Easy to unit test individual components
+- **Scalable**: Easy to add new features
+- **Clean Code**: Well-organized and readable code structure
+- **Performance**: Efficient state management and UI updates
+
+## Screenshots
+
+The app features a modern, clean interface with:
+- Blue-themed app bar with refresh button
+- Search bar with shadow effects
+- Country cards with flag images
+- Smooth animations and transitions
+- Responsive layout for all screen sizes
+
+## Future Enhancements
+
+- Country detail page
+- Favorites functionality
+- Offline support
+- Dark theme
+- Localization support
+- Advanced filtering options
