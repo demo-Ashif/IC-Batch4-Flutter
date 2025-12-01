@@ -3,15 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+class BasicMapPage extends StatefulWidget {
+  const BasicMapPage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  State<BasicMapPage> createState() => _BasicMapPageState();
 }
 
-class _HomePageState extends State<HomePage> {
-
+class _BasicMapPageState extends State<BasicMapPage> {
   final Completer<GoogleMapController> _controller =
       Completer<GoogleMapController>();
 
@@ -26,12 +25,16 @@ class _HomePageState extends State<HomePage> {
     tilt: 59.440717697143555,
     zoom: 19.151926040649414,
   );
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Basic Google Maps Integration'),
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+      ),
       body: GoogleMap(
-        mapType: MapType.hybrid,
+        mapType: MapType.normal,
         initialCameraPosition: _kGooglePlex,
         onMapCreated: (GoogleMapController controller) {
           _controller.complete(controller);
