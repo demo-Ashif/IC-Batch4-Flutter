@@ -15,12 +15,10 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^1.0.8
-  flutter_bloc: ^8.1.3
-  google_mobile_ads: ^6.0.0
 
   # HTTP client
   http: ^1.1.0
-  equatable: ^2.0.5
+  google_maps_flutter: ^2.14.0
 
 dev_dependencies:
   flutter_test:

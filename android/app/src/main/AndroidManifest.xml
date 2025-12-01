@@ -27,10 +27,8 @@
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-7520609635766087~8492373736" />
-
+        <meta-data android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyBqKxc0-n0HlGJ45Ptm9mUEyTJgikVkoHY"/>
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
