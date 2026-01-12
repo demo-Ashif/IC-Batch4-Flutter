@@ -1,3 +1,6 @@
+import 'package:batch4_flutter_classes/data/repository_impl/product_details_repository_impl.dart';
+import 'package:batch4_flutter_classes/presentation/cart/cubit/cart_cubit.dart';
+import 'package:batch4_flutter_classes/presentation/checkout/cubit/checkout_cubit.dart';
 import 'package:batch4_flutter_classes/presentation/home/pages/main_navigation_page.dart';
 import 'package:batch4_flutter_classes/presentation/user/cubit/user_cubit.dart';
 import 'package:batch4_flutter_classes/presentation/user/pages/login_page.dart';
@@ -8,17 +11,24 @@ import 'core/network/api_client.dart';
 import 'core/storage/token_storage.dart';
 import 'data/remote_datasource/auth_remote_datasource.dart';
 import 'data/remote_datasource/brand_remote_data_source.dart';
+import 'data/remote_datasource/cart_remote_data_source.dart';
 import 'data/remote_datasource/category_remote_datasource.dart';
+import 'data/remote_datasource/invoice_remote_data_source.dart';
+import 'data/remote_datasource/product_details_remote_datasource.dart';
 import 'data/remote_datasource/product_remote_data_source.dart';
 import 'data/remote_datasource/product_slider_remote_data_source.dart';
 import 'data/remote_datasource/user_remote_datasource.dart';
 import 'data/repository_impl/auth_repository_impl.dart';
 import 'data/repository_impl/brand_repository_impl.dart';
+import 'data/repository_impl/cart_repository_impl.dart';
 import 'data/repository_impl/category_repository_impl.dart';
+import 'data/repository_impl/invoice_repository_impl.dart';
 import 'data/repository_impl/product_repository_impl.dart';
 import 'data/repository_impl/product_slider_repository_impl.dart';
 import 'data/repository_impl/user_repository_impl.dart';
 import 'domain/repository/auth_repository.dart';
+import 'domain/repository/cart_repository.dart';
+import 'domain/repository/invoice_repository.dart';
 import 'domain/repository/user_repository.dart';
 
 
@@ -33,17 +43,16 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Initialize API client for the new ecommerce API
+
     final apiClient = ApiClient(
       baseUrl: 'https://ecommerce-api.codesilicon.com',
     );
 
     // Initialize data sources
-    final brandRemoteDataSource = BrandRemoteDataSource(
-        apiClient: apiClient
-    );
+    final brandRemoteDataSource = BrandRemoteDataSource(apiClient: apiClient);
 
     final categoryRemoteDataSource = CategoryRemoteDataSource(
-        apiClient: apiClient
+      apiClient: apiClient,
     );
 
     final productSliderRemoteDataSource = ProductSliderRemoteDataSource(
@@ -51,6 +60,10 @@ class MyApp extends StatelessWidget {
     );
 
     final productRemoteDataSource = ProductRemoteDataSource(
+      apiClient: apiClient,
+    );
+
+    final productDetailsRemoteDataSource = ProductDetailsRemoteDataSource(
       apiClient: apiClient,
     );
 
@@ -68,33 +81,63 @@ class MyApp extends StatelessWidget {
       remoteDataSource: productRemoteDataSource,
     );
 
+    final productDetailsRepository = ProductDetailsRepositoryImpl(
+      remoteDataSource: productDetailsRemoteDataSource,
+    );
+
     // Auth & User
     final authRemoteDataSource = AuthRemoteDataSource(apiClient: apiClient);
     final userRemoteDataSource = UserRemoteDataSource(apiClient: apiClient);
-
+    final cartRemoteDataSource = CartRemoteDataSource(apiClient: apiClient);
+    final invoiceRemoteDataSource = InvoiceRemoteDataSource(
+      apiClient: apiClient,
+    );
     final AuthRepository authRepository = AuthRepositoryImpl(
       remoteDataSource: authRemoteDataSource,
     );
     final UserRepository userRepository = UserRepositoryImpl(
       remoteDataSource: userRemoteDataSource,
     );
-
+    final CartRepository cartRepository = CartRepositoryImpl(
+      remoteDataSource: cartRemoteDataSource,
+    );
+    final InvoiceRepository invoiceRepository = InvoiceRepositoryImpl(
+      remoteDataSource: invoiceRemoteDataSource,
+    );
     final tokenStorage = TokenStorage();
 
-
-    return BlocProvider(
-      create: (_) => UserCubit(
-        authRepository: authRepository,
-        userRepository: userRepository,
-        tokenStorage: tokenStorage
-      )..initialize(),
-
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create:
+              (_) => UserCubit(
+            authRepository: authRepository,
+            userRepository: userRepository,
+            tokenStorage: tokenStorage,
+          )..initialize(),
+        ),
+        BlocProvider(
+          create:
+              (_) => CartCubit(
+            cartRepository: cartRepository,
+            tokenStorage: tokenStorage,
+          )..loadCart(),
+        ),
+        BlocProvider(
+          create:
+              (_) => CheckoutCubit(
+            invoiceRepository: invoiceRepository,
+            tokenStorage: tokenStorage,
+          ),
+        ),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Ecommerce App',
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
           useMaterial3: true,
+
+          colorSchemeSeed: const Color(0xFF6750A4),
           appBarTheme: const AppBarTheme(centerTitle: true, elevation: 0),
           cardTheme: CardThemeData(
             elevation: 2,
@@ -113,15 +156,15 @@ class MyApp extends StatelessWidget {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
             ),
-          ),),
+          ),
+        ),
         home: MainNavigationPage(
           brandRepository: brandRepository,
           categoryRepository: categoryRepository,
-          productRepository: productRepository,
           productSliderRepository: productSliderRepository,
-
+          productRepository: productRepository,
+          productDetailsRepository: productDetailsRepository,
         ),
-
       ),
     );
   }

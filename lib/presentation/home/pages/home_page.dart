@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../domain/repository/brand_repository.dart';
+import '../../../domain/repository/product_details_repository.dart';
 import '../../../domain/repository/product_repository.dart';
 import '../../../domain/repository/product_slider_repository.dart';
 import '../../product/cubit/brand_cubit.dart';
@@ -17,11 +18,14 @@ class HomePage extends StatelessWidget {
     required this.brandRepository,
     required this.productSliderRepository,
     required this.productRepository,
+    required this.productDetailsRepository,
   });
 
   final BrandRepository brandRepository;
   final ProductSliderRepository productSliderRepository;
   final ProductRepository productRepository;
+  final ProductDetailsRepository productDetailsRepository;
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -32,14 +36,14 @@ class HomePage extends StatelessWidget {
         BlocProvider(
           create:
               (_) =>
-                  ProductSliderCubit(repository: productSliderRepository)
-                    ..loadSliders(),
+          ProductSliderCubit(repository: productSliderRepository)
+            ..loadSliders(),
         ),
         BlocProvider(
           create:
               (_) =>
-                  ProductCubit(repository: productRepository)
-                    ..loadProductsByBrand(1),
+          ProductCubit(repository: productRepository)
+            ..loadProductsByBrand(1),
         ),
       ],
       child: Scaffold(
@@ -66,13 +70,15 @@ class HomePage extends StatelessWidget {
             context.read<BrandCubit>().loadBrands();
             context.read<ProductSliderCubit>().loadSliders();
           },
-          child: const SingleChildScrollView(
+          child: SingleChildScrollView(
             physics: AlwaysScrollableScrollPhysics(),
             child: Column(
               children: [
                 ProductSliderWidget(),
                 BrandsWidget(),
-                ProductsWidget(),
+                ProductsWidget(
+                  productDetailsRepository: productDetailsRepository,
+                ),
                 SizedBox(height: 16),
               ],
             ),
@@ -82,3 +88,4 @@ class HomePage extends StatelessWidget {
     );
   }
 }
+

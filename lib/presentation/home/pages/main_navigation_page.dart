@@ -1,8 +1,10 @@
+import 'package:batch4_flutter_classes/presentation/cart/pages/cart_page.dart';
 import 'package:batch4_flutter_classes/presentation/user/pages/profile_page.dart';
 import 'package:flutter/material.dart';
 
 import '../../../domain/repository/brand_repository.dart';
 import '../../../domain/repository/category_repository.dart';
+import '../../../domain/repository/product_details_repository.dart';
 import '../../../domain/repository/product_repository.dart';
 import '../../../domain/repository/product_slider_repository.dart';
 import '../../product/pages/categories_page.dart';
@@ -15,12 +17,14 @@ class MainNavigationPage extends StatefulWidget {
     required this.categoryRepository,
     required this.productSliderRepository,
     required this.productRepository,
+    required this.productDetailsRepository,
   });
 
   final BrandRepository brandRepository;
   final CategoryRepository categoryRepository;
   final ProductSliderRepository productSliderRepository;
   final ProductRepository productRepository;
+  final ProductDetailsRepository productDetailsRepository;
 
   @override
   State<MainNavigationPage> createState() => _MainNavigationPageState();
@@ -39,11 +43,12 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
         brandRepository: widget.brandRepository,
         productSliderRepository: widget.productSliderRepository,
         productRepository: widget.productRepository,
+        productDetailsRepository: widget.productDetailsRepository,
       ),
       CategoriesPage(
         categoryRepository: widget.categoryRepository,
       ),
-      const _PlaceholderPage(title: 'Cart'),
+      const CartPage(),
       const ProfilePage(),
     ];
   }
